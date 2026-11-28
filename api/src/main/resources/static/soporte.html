@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChibchaWeb · Soporte técnico</title>
+  <link rel="stylesheet" href="estilos.css"><link rel="icon" href="data:,">
+</head>
+<body class="protegida">
+<main>
+  <div class="cabecera"><div><h2>Soporte técnico</h2><p class="ayuda">Atiende los reportes de los clientes: escala el nivel o ciérralos con una respuesta.</p></div></div>
+  <div class="indicadores" id="ind"></div>
+  <div class="filtros">
+    <label>Estado <select id="f-estado"><option value="">Pendientes (abiertos y en progreso)</option><option>Abierto</option><option>En progreso</option><option>Cerrado</option><option value="*">Todos</option></select></label>
+    <label>Nivel de servicio <select id="f-nivel"><option value="">Todos</option><option value="1">Nivel 1</option><option value="2">Nivel 2</option><option value="3">Nivel 3</option></select></label>
+  </div>
+  <div id="t-tickets"></div>
+</main>
+<script src="comun.js"></script>
+<script src="soporte.js"></script>
+</body>
+</html>

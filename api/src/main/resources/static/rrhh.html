@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChibchaWeb · Recursos humanos</title>
+  <link rel="stylesheet" href="estilos.css"><link rel="icon" href="data:,">
+</head>
+<body class="protegida">
+<main>
+  <div class="cabecera"><div><h2>Recursos humanos</h2><p class="ayuda">Registra empleados y asígnales sus roles en la plataforma.</p></div></div>
+  <div class="dos-columnas">
+    <form id="f-emp" class="tarjeta form">
+      <h3 style="margin-top:0">Nuevo empleado</h3>
+      <label>Nombres <input name="nombres" required></label>
+      <label>Apellidos <input name="apellidos" required></label>
+      <label>Cédula <input name="cedula" required></label>
+      <label>Edad <input name="edad" type="number" min="18" max="100" required></label>
+      <label>Correo corporativo <input name="correo" type="email" required></label>
+      <label>Teléfono <input name="telefono" required></label>
+      <label>Contraseña inicial <input name="contrasena" type="password" minlength="8" required></label>
+      <div><small style="color:var(--suave)">Roles</small><div class="casillas" id="roles"></div></div>
+      <button class="primario" type="submit">Registrar empleado</button>
+    </form>
+    <div><div id="t-emp"></div></div>
+  </div>
+</main>
+<script src="comun.js"></script>
+<script src="rrhh.js"></script>
+</body>
+</html>

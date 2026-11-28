@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChibchaWeb · Iniciar sesión</title>
+  <link rel="stylesheet" href="estilos.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<div class="acceso">
+  <section class="lado">
+    <div class="marca"><span class="logo">◆</span> ChibchaWeb</div>
+    <div>
+      <h1>Hosting y dominios desde Sugamuxi para el mundo</h1>
+      <p>Contrata tu plan Chibcha-Plata, Oro o Platino, registra tu dominio y recibe soporte técnico en un solo lugar.</p>
+    </div>
+    <small style="color:#8fa0a4">Universidad Distrital · Bases de Datos · Grupo 83</small>
+  </section>
+
+  <section class="formulario">
+    <div class="caja">
+      <h2>Iniciar sesión</h2>
+      <p class="ayuda">Ingresa con tu correo y contraseña.</p>
+      <form id="form-login" class="form">
+        <label>Correo electrónico <input name="correo" type="email" autocomplete="username" required></label>
+        <label>Contraseña <input name="contrasena" type="password" autocomplete="current-password" required></label>
+        <button class="primario" type="submit">Entrar</button>
+      </form>
+      <p style="margin-top:18px">¿Eres nuevo? <a href="registro.html">Crea tu cuenta de cliente</a></p>
+
+      <div class="demo">
+        <b>Cuentas de prueba</b> (contraseña <code>Chibcha2026*</code>)
+        <div class="tabla-wrap" style="margin-top:8px"><table id="demo"><tbody></tbody></table></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="comun.js"></script>
+<script>
+const DEMO = [
+  ["Cliente", "laura.gomez@correo.com"],
+  ["Servicio técnico", "camila.torres@chibchaweb.co"],
+  ["Recursos humanos + Usuarios", "ricardo.suarez@chibchaweb.co"],
+  ["Gestión de clientes", "paula.rios@chibchaweb.co"],
+  ["Contador", "andrea.leon@chibchaweb.co"],
+  ["Administrador", "natalia.vega@chibchaweb.co"],
+];
+$("#demo tbody").innerHTML = DEMO.map(([rol, correo]) =>
+  `<tr><td>${rol}</td><td>${correo}</td><td><button type="button" data-c="${correo}">Usar</button></td></tr>`).join("");
+$$("#demo button").forEach((b) => b.addEventListener("click", () => {
+  $("[name=correo]").value = b.dataset.c; $("[name=contrasena]").value = "Chibcha2026*";
+}));
+
+// Si ya hay sesión, ir directo a su área
+const actual = Sesion.leer();
+if (actual && !location.search.includes("expirada")) location.href = paginaInicial(actual);
+if (location.search.includes("expirada")) avisar("error", "Tu sesión terminó. Inicia sesión de nuevo.");
+
+$("#form-login").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  intentar(async () => {
+    const s = await api("POST", "/auth/login", datosForm(ev.target));
+    Sesion.guardar(s);
+    location.href = paginaInicial(s);
+  });
+});
+</script>
+</body>
+</html>

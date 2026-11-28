@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChibchaWeb · Administración</title>
+  <link rel="stylesheet" href="estilos.css"><link rel="icon" href="data:,">
+</head>
+<body class="protegida">
+<main>
+  <div class="cabecera"><div><h2>Administración</h2><p class="ayuda">Catálogo de planes, registradores, solicitudes de dominio y reportes.</p></div></div>
+  <nav class="subnav"><button data-p="planes" class="activo">Planes</button><button data-p="registradores">Registradores</button>
+    <button data-p="dominios">Solicitudes de dominio</button><button data-p="reportes">Reportes</button></nav>
+  <section id="p-planes" class="panel visible"><div class="filtros"><button class="primario" id="nuevo-plan">Nuevo plan</button></div><div id="t-planes"></div></section>
+  <section id="p-registradores" class="panel"><div class="filtros"><button class="primario" id="nuevo-reg">Nuevo registrador</button></div><div id="t-reg"></div></section>
+  <section id="p-dominios" class="panel"><p class="ayuda">Las solicitudes «En espera» se pueden procesar aquí o desde el portal del cliente: el registrador acepta o rechaza al azar (70 % de aceptación).</p><div id="t-dom"></div></section>
+  <section id="p-reportes" class="panel">
+    <div class="filtros" id="botones-rep"></div>
+    <div id="t-rep"></div>
+  </section>
+</main>
+<script src="comun.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

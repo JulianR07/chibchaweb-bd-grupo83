@@ -29,7 +29,7 @@ api/src/main/resources/application-local.properties
 tools/
 
 # --- (temporal) partes que se agregan en los siguientes commits ---
-api/src/main/resources/static/
+api/src/main/resources/static/app.js
 docs/
 README.md
 *.bat

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChibchaWeb · Crear cuenta</title>
+  <link rel="stylesheet" href="estilos.css"><link rel="icon" href="data:,">
+</head>
+<body class="registro">
+<header class="barra"><a class="marca" href="index.html"><span class="logo">◆</span> ChibchaWeb</a><nav class="areas"></nav>
+  <div class="usuario"><a href="index.html" style="color:#fff">Ya tengo cuenta</a></div></header>
+<main>
+  <h2>Crear cuenta de cliente</h2>
+  <p class="ayuda">Tus datos y tu tarjeta quedan protegidos: la contraseña se guarda cifrada (hash) y la tarjeta encriptada.</p>
+  <form id="form-registro" class="tarjeta form">
+    <h3 style="margin-top:0">Datos personales</h3>
+    <div class="rejilla">
+      <label>Nombres <input name="nombres" required></label>
+      <label>Apellidos <input name="apellidos" required></label>
+      <label>Correo electrónico <input name="correo" type="email" required></label>
+      <label>Teléfono <input name="telefono" required></label>
+      <label>País <input name="pais_nacimiento" required></label>
+      <label>Dirección <input name="direccion" required></label>
+      <label>Contraseña (mínimo 8) <input name="contrasena" type="password" minlength="8" required></label>
+      <label>Repite la contraseña <input name="confirmar" type="password" minlength="8" required></label>
+    </div>
+    <h3>Tarjeta de crédito</h3>
+    <div class="rejilla">
+      <label>Franquicia <select name="franquicia_tarjeta"><option>VISA</option><option>MASTERCARD</option><option>DINERS</option></select></label>
+      <label>Número de tarjeta <input name="numero_tarjeta" inputmode="numeric" placeholder="4111 1111 1111 1111" required></label>
+      <label>Vence <input name="expiracion_tarjeta" type="month" required></label>
+      <label>CVV <input name="codigo_seguridad" inputmode="numeric" maxlength="4" required></label>
+    </div>
+    <div><button class="primario" type="submit">Crear cuenta</button></div>
+  </form>
+</main>
+<script src="comun.js"></script>
+<script>
+$("#form-registro").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const d = datosForm(ev.target);
+  if (d.contrasena !== d.confirmar) { avisar("error", "Las contraseñas no coinciden"); return; }
+  delete d.confirmar;
+  intentar(async () => {
+    await api("POST", "/auth/registro", d);
+    const s = await api("POST", "/auth/login", { correo: d.correo, contrasena: d.contrasena });
+    Sesion.guardar(s);
+    location.href = "cliente.html?nuevo=1";
+  });
+});
+</script>
+</body>
+</html>

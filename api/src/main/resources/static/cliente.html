@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChibchaWeb · Mi cuenta</title>
+  <link rel="stylesheet" href="estilos.css"><link rel="icon" href="data:,">
+</head>
+<body class="protegida">
+<main>
+  <div class="cabecera"><div><h2 id="saludo">Mi cuenta</h2><p class="ayuda">Administra tus sitios, dominios, pagos y soporte.</p></div></div>
+  <nav class="subnav">
+    <button data-p="inicio" class="activo">Inicio</button>
+    <button data-p="hosting">Contratar hosting</button>
+    <button data-p="dominios">Dominios</button>
+    <button data-p="soporte">Soporte</button>
+    <button data-p="pagos">Pagos</button>
+    <button data-p="perfil">Mi perfil</button>
+  </nav>
+
+  <section id="p-inicio" class="panel visible">
+    <div class="indicadores" id="indicadores"></div>
+    <h3>Mis sitios web</h3>
+    <div id="t-sitios"></div>
+  </section>
+
+  <section id="p-hosting" class="panel">
+    <p class="ayuda">1. Elige un plan · 2. Escribe la dirección de tu sitio · 3. Confirma. Se genera el cobro según tu plan de pago.</p>
+    <div class="planes" id="planes"></div>
+    <form id="f-hosting" class="tarjeta rejilla">
+      <label>Dirección del sitio <input name="url" placeholder="minegocio.com" required></label>
+      <label>Plataforma <select name="plataforma"><option>Unix</option><option>Windows</option></select></label>
+      <label>Plan de pago <select name="plan_pago" id="plan-pago">
+        <option value="mensual">Mensual</option><option value="trimestral">Trimestral (3 meses)</option>
+        <option value="semestral">Semestral (6 meses)</option><option value="anual">Anual (12 meses)</option></select></label>
+      <div class="total">Total: <b id="total">Elige un plan</b></div>
+      <div class="ancho"><button class="primario" type="submit">Contratar hosting</button></div>
+    </form>
+  </section>
+
+  <section id="p-dominios" class="panel">
+    <div class="dos-columnas">
+      <form id="f-dominio" class="tarjeta form">
+        <h3 style="margin-top:0">Solicitar un dominio</h3>
+        <label>Dominio <input name="dominio" placeholder="minegocio.com" required></label>
+        <label>Trámite <select name="tipo"><option value="Registro">Registrar un dominio nuevo ($45.000)</option>
+          <option value="Transferencia">Transferir un dominio que ya es mío ($30.000)</option></select></label>
+        <button class="primario" type="submit">Enviar solicitud</button>
+        <p class="ayuda" style="margin:0">La solicitud queda <b>en espera</b> hasta que el registrador responda.</p>
+      </form>
+      <div><div id="t-dominios"></div></div>
+    </div>
+  </section>
+
+  <section id="p-soporte" class="panel">
+    <div class="dos-columnas">
+      <form id="f-ticket" class="tarjeta form">
+        <h3 style="margin-top:0">Reportar un problema</h3>
+        <label>Sitio afectado <select name="id_sitio" id="sel-sitio" required></select></label>
+        <label>Asunto <input name="titulo" required></label>
+        <label>Describe el problema <textarea name="descripcion" rows="4" required></textarea></label>
+        <button class="primario" type="submit">Enviar reporte</button>
+      </form>
+      <div><div id="t-tickets"></div></div>
+    </div>
+  </section>
+
+  <section id="p-pagos" class="panel">
+    <div class="indicadores" id="ind-pagos"></div>
+    <div id="t-cobros"></div>
+  </section>
+
+  <section id="p-perfil" class="panel">
+    <form id="f-perfil" class="tarjeta form">
+      <h3 style="margin-top:0">Datos personales</h3>
+      <div class="rejilla">
+        <label>Nombres <input name="nombres" required></label>
+        <label>Apellidos <input name="apellidos" required></label>
+        <label>Teléfono <input name="telefono" required></label>
+        <label>Correo <input name="correo" disabled></label>
+        <label>País <input name="pais_nacimiento" required></label>
+        <label>Dirección <input name="direccion" required></label>
+      </div>
+      <h3>Tarjeta de crédito <small id="tarjeta-actual" class="sub"></small></h3>
+      <p class="ayuda" style="margin-top:-6px">Déjalo vacío para conservar la tarjeta actual.</p>
+      <div class="rejilla">
+        <label>Franquicia <select name="franquicia_tarjeta"><option>VISA</option><option>MASTERCARD</option><option>DINERS</option></select></label>
+        <label>Número nuevo <input name="numero_tarjeta" inputmode="numeric"></label>
+        <label>Vence <input name="expiracion_tarjeta" type="month"></label>
+        <label>CVV <input name="codigo_seguridad" inputmode="numeric" maxlength="4"></label>
+      </div>
+      <h3>Cambiar contraseña</h3>
+      <div class="rejilla">
+        <label>Contraseña actual <input name="contrasena_actual" type="password"></label>
+        <label>Contraseña nueva <input name="contrasena_nueva" type="password" minlength="8"></label>
+      </div>
+      <div><button class="primario" type="submit">Guardar cambios</button></div>
+    </form>
+  </section>
+</main>
+<script src="comun.js"></script>
+<script src="cliente.js"></script>
+</body>
+</html>
