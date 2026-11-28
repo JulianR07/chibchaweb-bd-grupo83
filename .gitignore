@@ -29,9 +29,6 @@ api/src/main/resources/application-local.properties
 tools/
 
 # --- (temporal) partes que se agregan en los siguientes commits ---
-api/src/main/java/co/edu/udistrital/chibchaweb/servicio/
-api/src/main/java/co/edu/udistrital/chibchaweb/controlador/
-api/src/main/java/co/edu/udistrital/chibchaweb/seguridad/
 api/src/main/resources/static/
 docs/
 README.md
