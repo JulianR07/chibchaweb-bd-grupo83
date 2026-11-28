@@ -1,0 +1,35 @@
+# Compilación Maven / Java
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+bin/
+out/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Credenciales y configuración local (no subir contraseñas reales)
+.env
+*.env
+application-local.properties
+api/src/main/resources/application-local.properties
+
+# Maven descargado por 2_INICIAR_API.bat
+tools/
+
+# --- (temporal) partes que se agregan en los siguientes commits ---
+api/
+docs/
+README.md
+*.bat
