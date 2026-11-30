@@ -228,20 +228,6 @@ Todas estas operaciones se ejecutan dentro de **una transacción** (`@Transactio
 | R5-8 | **Cerrar ticket** (RF-21) | Exige observaciones y verifica que quien cierra tenga el rol *Servicio Técnico*. El trigger `trg_ticket_control` registra `fecha_cierre` y bloquea cambios posteriores. | `PUT /tickets/{id}/cerrar` | SELECT `ticket`, `empleado_rol`; UPDATE `ticket` |
 | R5-9 | **Registrar empleado** (RF-16) | Crea la cuenta, el perfil y una fila por rol. Si un rol no es válido o la cédula está repetida, también se deshace la cuenta. | `POST /empleados` | INSERT `usuario`, `empleado`, `empleado_rol` |
 
-## Demostración sugerida para la sustentación
-
-0. **Roles**: entrar como cliente, como técnico y como administrador, y mostrar que cada uno ve un menú distinto. Si el cliente escribe `admin.html` en la barra de direcciones, la página lo regresa a su área; si llama la API directamente, recibe 403.
-1. **CRUD**: con el administrador, en *Administración → Planes*, crear, editar y eliminar. Eliminar el plan 1 muestra el error 409 por `ON DELETE RESTRICT`.
-2. **Caso principal con éxito**: como cliente, en *Contratar hosting*, elegir un plan, escribir una URL nueva y contratar. En pgAdmin aparecen la nueva fila en `solicitud_cliente`, en `solicitud_accion`, en `sitio_web` y en `solicitud_cobro`.
-3. **Caso principal fallando a mitad de camino**: repetir con la URL `tiendalaura.com`. La API ya insertó la solicitud y su acción cuando falla el INSERT del sitio por `uq_sitio_url`. Verificar en pgAdmin que **no quedó nada a medias**:
-   ```sql
-   SELECT (SELECT COUNT(*) FROM solicitud_cliente) AS solicitudes,
-          (SELECT COUNT(*) FROM solicitud_accion)  AS acciones,
-          (SELECT COUNT(*) FROM sitio_web)         AS sitios,
-          (SELECT COUNT(*) FROM solicitud_cobro)   AS cobros;
-   ```
-   Los conteos son iguales antes y después del intento fallido. Lo único que avanza es la secuencia del SERIAL, porque las secuencias no se revierten.
-4. Otro rechazo útil: contratar con la cliente 7 (tarjeta vencida) responde 400 antes de insertar nada.
 
 ## SQL comentado
 
